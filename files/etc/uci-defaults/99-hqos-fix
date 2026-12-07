@@ -1,0 +1,12 @@
+#!/bin/sh
+# 首次启动修复：hqos 可执行位 + rpcd 注册
+# 说明：PonWrt 打包时 /usr/sbin/hqos 与 /usr/libexec/rpcd/hqos 会丢可执行位，
+#       导致 LuCI「客户端 QoS」报 RPCError hqos/status -32000 Object not found。
+#       本脚本在首次开机时补回权限并重启 rpcd 完成对象注册。
+
+[ -x /usr/sbin/hqos ] || chmod +x /usr/sbin/hqos 2>/dev/null
+[ -x /usr/libexec/rpcd/hqos ] || chmod +x /usr/libexec/rpcd/hqos 2>/dev/null
+
+/etc/init.d/rpcd restart 2>/dev/null
+
+exit 0
